@@ -2,7 +2,7 @@ const express = require ('express')
 
 const app = express()
 app.use(express.json())
-app.set('port', 3000)
+// app.set('port', 3000)
 app.use((req, res, next) => {
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Credentials', 'true');
@@ -77,4 +77,5 @@ res.send((result.result.n === 1) ? {msg: 'success'} : {msg: 'error'})
 
 //mongodb+srv://lil_ameer:<db_password>@cluster0.4g1muit.mongodb.net/
 const port = process.env.port || 3000
+
 app.listen(port)
